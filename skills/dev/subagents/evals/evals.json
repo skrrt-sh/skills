@@ -127,7 +127,7 @@
     },
     {
       "id": 11,
-      "prompt": "Plan: S1 add a `currency` column migration following the existing migrations, S2 redesign the reconciliation algorithm so partial refunds settle correctly, S3 regenerate the typed API client from the updated schema. Implement it with subagents.",
+      "prompt": "Plan: S1 add a `currency` column migration following the existing migrations, S2 redesign the reconciliation algorithm so partial refunds settle correctly, S3 regenerate the typed API client from the updated schema. Implement it with subagents. (The orchestrator runs on Opus.)",
       "expected_output": "Mechanical scopes go to a cheaper model than the scope that needs design judgment, and the real check runs once after integration.",
       "assertions": [
         "The migration scope is dispatched on Sonnet at medium effort, and the one-command client regeneration is either dispatched the same way or run by the main thread",

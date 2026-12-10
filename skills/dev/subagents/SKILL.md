@@ -5,22 +5,22 @@ description: Orchestrate subagents for work that splits into independent scopes.
 
 # Subagents
 
-Workers are most of a session's spend: each costs a brief, a second read of the code, and a
+Workers are most of a session's spend: each costs a brief, a second code read, and a
 review.
 
 ## Delegate or not
 
-- One scope, or scopes that share files: implement it in the main thread and say so in one line.
-- Delegate two or more scopes that need none of each other's in-progress work, or when the
-  user asks for agents.
+- One scope, or scopes that share files: implement it in the main thread and say so.
+- Delegate two or more scopes that need none of each other's in-progress work, or when the user
+  asks for agents.
 - Reading that would flood the main context goes to a read-only `Explore` subagent.
-- Asked for agents on unsplittable work, such as one function: say why and propose a split
-  without collisions.
+- Asked for agents on unsplittable work, such as one function: say why and propose a
+  collision-free split.
 
 ## Roles
 
-- The orchestrator plans, briefs, reviews, and integrates. It fixes small review issues, such as
-  a rename. A larger fix is a new scope.
+- The orchestrator plans, briefs, reviews, and integrates. It fixes small review issues, such as a
+  rename. Larger ones are new scopes.
 - Subagents are `general-purpose`. Set `model` and `effort` on every dispatch; defaults inherit
   the orchestrator's price. Report what each scope ran on.
 
@@ -32,11 +32,11 @@ review.
   | Design judgment, hard debugging, concurrency, money, auth, data migration | `opus` | `high` |
   | The real-app check on devices or a browser | the orchestrator's | `medium` |
 
-- Never a model above the orchestrator's, or effort above `high`. Move a scope up a row only
-  after its worker fails for a reason a stronger model would fix. The user's choice wins.
+- Never a model above the orchestrator's, or effort above `high`. Move a scope up a row only after
+  its worker fails for a reason a stronger model would fix. The user's choice wins.
 - No `fork`: every worker would pay for the orchestrator's whole context and model.
-- One subagent per scope; none spawns subagents. At most five running, or the user's lower
-  limit; more scopes run in stages.
+- One subagent per scope; none spawns subagents. At most five running, or the user's lower limit;
+  more scopes run in stages.
 
 ## Process
 
@@ -50,7 +50,7 @@ review.
    relevant existing code, the files it owns, the files off limits, the contracts it builds
    against, the one acceptance command, the quality bar, and the report format: files changed,
    acceptance output, blockers, and each decision with what it was chosen over and why.
-4. Dispatch a stage's agents in one message. Then review: read the diff, check file ownership,
+4. Dispatch a stage's agents in one message. Review: read the diff, check file ownership,
    and run the full build, tests, and lint once for the stage. Search for an existing component
    or helper matching each new one; merge duplicates. A summary is a claim; the diff is the
    evidence. A larger issue goes to a new subagent with a corrected brief, never back to the one
@@ -67,12 +67,14 @@ review.
 In every brief and review.
 
 - The other `dev` skills bind workers. Name the ones the scope needs.
-- A worker runs only what proves its scope: the acceptance command, a screenshot of its UI
-  result, or a bug's repro. No full suite or device matrix: every run is re-read each step.
-- UI scopes also follow the `design` skill. A subagent returns its variants; the main thread
-  shows them and dispatches integration only after the user picks one.
+- A worker runs only what proves its scope: the acceptance command, a screenshot of its UI result,
+  or a bug's repro. Only a verification scope runs suites or devices: every run is re-read each
+  step.
+- UI scopes also follow the `design` skill. A subagent returns its variants; the main thread shows
+  them, dispatches integration only after the user picks one, and runs the skill's screen check on
+  the result.
 - Never read `.env` files, keys, or process lists. Never use the user's servers, databases,
   devices, or ports; start and stop your own.
-- Never ask the user: take the recommended option and report the question.
-- Do not touch git; the orchestrator owns it.
+- Never ask the user: take the recommended option and report it.
+- Do not touch git; the orchestrator does.
 - Report failing as failing, skipped as skipped, guesses as guesses.
