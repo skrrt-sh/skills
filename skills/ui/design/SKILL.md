@@ -5,16 +5,17 @@ description: Design and build UI that looks crafted, not generic. Loads Emil Kow
 
 # Design
 
-Design is its own track. Code quality belongs to `dev:subagents`; this skill owns how it looks,
+Design is its own track. Code quality belongs to the `dev` skills; this skill owns how it looks,
 moves, and feels.
 
 ## 1. Load the craft skills
 
-Invoke each skill below with the Skill tool at its step. Never skip one or work from memory of it.
-All except `expo-native-ui` come from `emilkowalski/skills`. If the Skill tool refuses one as
-user-only, read its installed `SKILL.md` and follow it. If one is missing, say so in the report.
+Invoke each skill below with the Skill tool at its step, once per session. They change, so do
+not work from memory of them. All except `expo-native-ui` come from `emilkowalski/skills`. If the
+Skill tool refuses one as user-only, read its installed `SKILL.md` and follow it. If one is
+missing, say so in the report.
 
-- Always, before anything else: `emil-design-eng` and `apple-design`.
+- Before designing anything: `emil-design-eng` and `apple-design`.
 - Building motion: `animate` on the web, `animate-expo` in Expo. Expo screens add
   `expo-native-ui`. Phone web apps add `mobile-native`.
 - Choosing a frontend library: `pick-ui-library`. Toasts with Sonner: `ask-sonner`.
@@ -24,8 +25,10 @@ user-only, read its installed `SKILL.md` and follow it. If one is missing, say s
 ## 2. Study modern products
 
 - When the user names a reference app, study it first.
-- Look at 3 or more current, best-in-class products doing the same job, such as Linear, Raycast,
-  Vercel, Arc, Things, Stripe, Family, and Apple's own apps. Browse real flows on Mobbin or Refero.
+- For a new screen, flow, or redesign, look at 3 or more current, best-in-class products doing
+  the same job, such as Linear, Raycast, Vercel, Arc, Things, Stripe, Family, and Apple's own
+  apps. Browse real flows on Mobbin or Refero. A change inside an existing pattern follows that
+  pattern.
 - Guidelines, in this order: the current Apple Human Interface Guidelines and WWDC design
   sessions; Emil Kowalski's and Rauno Freiberg's writing; Vercel's Web Interface Guidelines;
   Material 3 Expressive for Android only.
@@ -53,9 +56,13 @@ user-only, read its installed `SKILL.md` and follow it. If one is missing, say s
 
 ## 5. Check it on screen
 
-- Run it in the real app or browser, screenshot every changed screen in both themes and at the
-  smallest and largest size, and look at the screenshots before reporting.
+- Run it in the real app or browser and look at screenshots before reporting. A new screen or
+  redesign: every changed screen, in both themes and at the smallest and largest size. A smaller
+  change: the changed states, in the themes and sizes it affects.
+- Screenshot to check a result, not every step: each image stays in context for the rest of the
+  session. In a subagent scope, check your own result; the orchestrator covers the themes and
+  sizes once on the integrated result.
 - Step through motion: interrupt it, reverse it, toggle it quickly, and turn on reduced motion.
-  Then run `review-animations` on the motion code and fix what it flags.
+  For new or reworked motion, run `review-animations` on the code once and fix what it flags.
 - Asked to audit a whole app's motion: `improve-animations`, and `find-animation-opportunities`
   for places that should move but don't.
