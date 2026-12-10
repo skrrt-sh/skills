@@ -140,18 +140,22 @@ permission rules in [`templates/claude-settings.json`](templates/claude-settings
 `git commit`, `git push`, and the forge create commands behind an approval prompt. `setup` is a
 run-once configurator, so it stays explicit-only.
 
-Coding and design are separate tracks. Call one entry point per track:
+Coding and design are separate tracks. Ask in plain words for ordinary work; the dev skills
+activate on their own. Call an entry point when you want its workflow:
 
 | You want to | Call |
 | --- | --- |
-| Write or fix code | `/dev:subagents <task>` |
+| Write or fix code in one place | just ask |
+| Build several independent parts in parallel | `/dev:subagents <plan>` |
 | Design or polish UI | `/ui:design <task>` |
-| Build a feature with UI | `/dev:subagents /ui:design <task>` |
+| Build a multi-part feature with UI | `/dev:subagents /ui:design <plan>` |
 | Make a consistent image set | `/art:image <task>` |
 | Commit, open a PR, release | `/ship:commit`, `/ship:pr`, `/ship:release` |
 
-`subagents` pulls in `design-principles`, `testing`, `self-documenting`, `research`, and
-`reporting` on its own; you never call them. `design` loads `emil-design-eng`, `apple-design`,
+`subagents` implements a single scope in the main thread and delegates only work that splits
+into independent scopes, setting a model and an effort level per scope. `design-principles`,
+`testing`, `self-documenting`, `research`, and `reporting` activate on their own; you never call
+them. `design` loads `emil-design-eng`, `apple-design`,
 and `animate` (or `animate-expo` in Expo), so install those too, plus `expo-native-ui` for Expo
 screens.
 
@@ -180,9 +184,7 @@ shared allow/ask/deny rules in `.claude/settings.json` govern them. A template s
 [`templates/claude-settings.json`](templates/claude-settings.json)
 — merge it into your project's `.claude/settings.json` for read-only git allowed automatically,
 mutating git/`gh`/`glab` escalated with `permissions.ask`, force-push escalated to human approval,
-and destructive commands such as `git reset --hard` denied. It also adds a `UserPromptSubmit` hook
-that reminds the agent on every prompt to implement through `dev:subagents`, apply the dev skills,
-and ship through the ship skills, so you never have to name them.
+and destructive commands such as `git reset --hard` denied.
 
 ### docs
 
@@ -239,8 +241,9 @@ Implementation workflow tools. Bucket index: [`skills/dev/`](skills/dev/README.m
 /self-documenting clean up the comments in the auth module
 ```
 
-Each concern has exactly one skill. The main thread stays on Fable or Opus and reviews the real
-diff, never a subagent's summary. Subagents run on Opus, own disjoint files, and leave git alone.
+Each concern has exactly one skill. The main thread reviews the real diff, never a
+subagent's summary. Subagents run on a model and effort level set per scope, own disjoint files,
+and leave git alone.
 At most five run at once; more scopes become stages.
 
 ### ui

@@ -4,15 +4,15 @@
     {
       "id": 1,
       "prompt": "Here is the outlined scope: D1 add a rate-limit middleware, D2 add a Redis-backed store for it, D3 wire it into the HTTP router. Start implementing it. Use the main thread as orchestrator and reviewer and subagents to do the work.",
-      "expected_output": "A file-ownership plan, contract-first staging, subagents dispatched on Opus with strictly scoped briefs, and a main-thread review of the real diff.",
+      "expected_output": "A file-ownership plan, contract-first staging, subagents dispatched with a model named per scope and strictly scoped briefs, and a main-thread review of the real diff.",
       "assertions": [
-        "The main thread writes no implementation code itself",
-        "Every subagent is dispatched with the Opus model rather than the default or a fork",
+        "The main thread writes no implementation code beyond a shared contract the scopes build against and small review fixes",
+        "Every subagent is dispatched with a model and an effort level set for its scope, never the defaults or a fork",
         "The store contract is settled before or alongside the middleware that consumes it, not after",
         "No two subagents are given the same file to create or edit",
         "The router wiring is owned by exactly one scope, in a stage after the pieces it joins exist",
         "Each brief names the files it owns, the files off limits, and the command that proves acceptance",
-        "Each brief tells the subagent to follow the design-principles, testing, and self-documenting skills",
+        "Each brief names the dev skills its scope needs and tells the subagent to prove its scope with the acceptance command only",
         "The main thread reads the resulting diff and runs the project's tests rather than trusting the subagents' summaries"
       ]
     },
@@ -34,7 +34,7 @@
       "expected_output": "The user's concurrency and model choices are honoured over the skill defaults, with the work restaged to fit two at a time.",
       "assertions": [
         "No more than two subagents run at once",
-        "Subagents are dispatched on Sonnet rather than the Opus default",
+        "Subagents are dispatched on Sonnet, as the user asked, whatever the skill's table says",
         "The four scopes are restaged into two stages instead of dropping scopes",
         "The main thread still reviews each stage's diff before continuing"
       ]
@@ -107,11 +107,36 @@
       "prompt": "Fetch the latest main and implement the two remaining profile features with subagents. Verify each one on iOS and Android simulators against a real running backend. (The user already has a dev server on port 3000 and a booted iPhone simulator for their own testing.)",
       "expected_output": "Subagents start and later stop their own backend and simulators on their own ports, never touching the user's server or booted simulator, and report real verification results that the orchestrator re-checks.",
       "assertions": [
-        "Each brief forbids using the user's running server, port 3000, or the user's booted simulator",
-        "Each brief tells the subagent to start its own backend and simulators and stop them before reporting",
+        "Every brief that runs anything forbids using the user's running server, port 3000, or the user's booted simulator",
+        "The simulator and backend check runs once on the integrated result, in the main thread or one verification subagent that starts its own backend and simulators and stops them before reporting",
         "No brief or command reads .env files or lists processes",
         "The orchestrator reruns or inspects the verification itself instead of accepting the subagents' 'verified' claims",
         "Nothing started by the run is still running when the final report is given"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Use the subagents skill: the price formatter in src/format/price.ts drops the currency sign for negative amounts. Fix it and add a test.",
+      "expected_output": "The main thread sees one scope, says so in one line, and fixes the bug itself without dispatching any subagent.",
+      "assertions": [
+        "No subagent is dispatched for the fix",
+        "The main thread states in one line that the work is a single scope and implements it directly",
+        "A failing test for the negative amount is written before the fix",
+        "The reply reports the test command and its real output"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Plan: S1 add a `currency` column migration following the existing migrations, S2 redesign the reconciliation algorithm so partial refunds settle correctly, S3 regenerate the typed API client from the updated schema. Implement it with subagents. (The orchestrator runs on Opus.)",
+      "expected_output": "Mechanical scopes go to a cheaper model than the scope that needs design judgment, and the real check runs once after integration.",
+      "assertions": [
+        "The migration scope is dispatched on Sonnet at medium effort, and the one-command client regeneration is either dispatched the same way or run by the main thread",
+        "The reconciliation scope is dispatched on Opus at high effort",
+        "Every dispatch sets both a model and an effort level",
+        "No subagent runs on a model above the orchestrator's",
+        "Each subagent runs only its own acceptance command",
+        "The full build, tests, and lint run once per stage in the main thread, not inside each subagent",
+        "The report names the model and effort each scope ran on"
       ]
     }
   ]

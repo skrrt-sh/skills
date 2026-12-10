@@ -5,15 +5,15 @@ description: Dispatch subagent scopes as real coding agents in Herdr. One git wo
 
 # Herdr Agents
 
-The `subagents` skill decides the scopes. This skill runs each scope in its own checkout.
+`subagents` decides the scopes; each runs here in its own checkout.
 
-Guard: `test "${HERDR_ENV:-}" = 1`. If it fails, say so and dispatch with the `Agent` tool.
-Read-only `Explore` work always uses the `Agent` tool.
+Guard: `test "${HERDR_ENV:-}" = 1`. If it fails, say so and dispatch with `Agent`.
+Read-only `Explore` work always uses `Agent`.
 
 ## Mail
 
 The bundled `herdr-mail` plugin holds mail until the recipient is idle. Its hooks mail each
-child's `done`, `blocked`, and `exited` states to the parent. Check it once per run:
+child's `done`, `blocked`, and `exited` states to the parent. Check once per run:
 
 ```bash
 mail="${CLAUDE_SKILL_DIR}/assets/herdr-mail/bin/herdr-mail"
@@ -22,7 +22,7 @@ herdr plugin list --json | jq -e --arg r "${CLAUDE_SKILL_DIR}/assets/herdr-mail"
 ```
 
 No match: ask the user, then run `herdr plugin link "${CLAUDE_SKILL_DIR}/assets/herdr-mail"`. It
-runs in every Herdr session. Suggest allowing `Bash(<$mail path>:*)`, or each child stops on a
+runs in every session. Suggest allowing `Bash(<$mail path>:*)`, or each child stops on a
 permission prompt at its first send.
 
 ## Dispatch
@@ -39,7 +39,7 @@ JSON.
 ```bash
 ws=$(herdr worktree create --cwd "$PWD" --branch "scope/$name" --base "${base:-HEAD}" --label "$name" --no-focus)
 pane=$(jq -r .result.root_pane.pane_id <<<"$ws")    # also keep .result.workspace.workspace_id
-herdr agent start "$name" --kind claude --pane "$pane" -- --model opus
+herdr agent start "$name" --kind claude --pane "$pane" -- --model "$model" --effort "$effort"
 "$mail" watch "$name"
 herdr agent prompt "$name" "$(cat <<'EOF'
 <brief, ending with the protocol below>
@@ -49,7 +49,8 @@ EOF
 
 - `--until working` confirms delivery and returns. Start the whole stage before waiting on any
   agent.
-- Use another kind, model, or permission mode only when the user names one.
+- `$model` and `$effort`: the scope's row in the `subagents` table. Another kind or
+  permission mode only when the user names one.
 - Install dependencies in the checkout before prompting. Get its path from
   `herdr worktree list --cwd "$PWD"`. Never copy `.env` files into it.
 - Never seed a checkout with a patch or share one checkout between agents.
