@@ -1,6 +1,6 @@
 ---
 name: testing
-description: Decide which tests to write, keep, and delete, and prove a change works before calling it done. Test only business logic and its corner cases. Run the real thing on every target before reporting a fix. Delete tests for removed or replaced behavior. Use when writing, adding, reviewing, or cleaning up tests or specs, when fixing a bug or a flaky test, before reporting any change as done, or when a change removes or replaces behavior that tests cover.
+description: Decide which tests to write, keep, and delete, and prove a change works before calling it done. Test only business logic and its corner cases. Run the real thing, on what the change touches, before reporting a fix. Delete tests for removed or replaced behavior. Use when writing, adding, reviewing, or cleaning up tests or specs, when fixing a bug or a flaky test, before reporting any change as done, or when a change removes or replaces behavior that tests cover.
 ---
 
 # Testing
@@ -39,10 +39,13 @@ When asked to test a unit, end the reply with one line naming what you left unte
 
 ## Verify
 
-Before reporting anything as done or fixed:
+Before reporting anything as done or fixed, prove it once, at the size of the change:
 
-- Run it for real on every platform it ships to, as every role the flow touches, such as guest
-  and signed-in: simulators, a headless browser, staging, or a local stack.
+- A logic-only change is proven by its tests. A change a user sees, or a flow across services,
+  is run for real on each platform and as each role the change touches, such as guest and
+  signed-in: simulators, a headless browser, staging, or a local stack.
+- Inside a subagent scope, run only what proves that scope. The orchestrator runs the real
+  check once on the integrated result.
 - Check the original bug is gone and nothing that worked before broke.
 - When login, onboarding, or missing data blocks the check, create a test account or seed data
   yourself. When no headless browser or simulator is installed, install one, such as Playwright.

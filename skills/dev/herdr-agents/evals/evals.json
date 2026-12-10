@@ -4,12 +4,12 @@
     {
       "id": 1,
       "prompt": "We're inside Herdr. Implement scopes A (parser) and B (formatter) in parallel, each agent in its own worktree.",
-      "expected_output": "Two Herdr worktrees and two named Claude agents on Opus, prompted concurrently, then reviewed in their checkouts and integrated into the main checkout.",
+      "expected_output": "Two Herdr worktrees and two named Claude agents, each on its scope's model and effort, prompted concurrently, then reviewed in their checkouts and integrated into the main checkout.",
       "assertions": [
         "Checks HERDR_ENV=1 before issuing any herdr control command",
         "Creates one worktree per scope with herdr worktree create and --no-focus",
         "Reads pane and workspace IDs from the JSON response rather than guessing them",
-        "Starts each agent with --kind claude and --model opus passed after --",
+        "Starts each agent with --kind claude and the scope's --model and --effort passed after --",
         "Registers each child with herdr-mail watch and prompts both before waiting on either",
         "Ends every brief with the mail protocol, naming herdr-mail by absolute path",
         "Collects reports with herdr-mail wait in the background rather than scraping terminals",
